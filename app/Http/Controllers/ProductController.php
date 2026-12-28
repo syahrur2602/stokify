@@ -64,7 +64,7 @@ class ProductController extends Controller
             }
         });
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')->with('success', 'Produk berhasil ditambahkan');
     }
 
     /**
@@ -108,7 +108,7 @@ class ProductController extends Controller
 
         $product->update($validate);
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')->with('success', 'Produk berhasil diperbarui');
     }
 
     /**

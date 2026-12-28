@@ -37,7 +37,7 @@ class CategoryController extends Controller
 
         Category::create($validate);
 
-        return redirect()->route('category.index');
+        return redirect()->route('category.index')->with('success', 'Kategori berhasil ditambahkan');
     }
 
     /**
@@ -74,7 +74,7 @@ class CategoryController extends Controller
 
         $category->update($validate);
 
-        return redirect()->route('category.index');
+        return redirect()->route('category.index')->with('success', 'Kategori berhasil diperbarui');
     }
 
     /**

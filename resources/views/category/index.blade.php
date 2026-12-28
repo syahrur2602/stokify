@@ -34,6 +34,7 @@
                     <td>{{ $items->name }}</td>
                     <td>{{ $items->description }}</td>
                     <td>
+                        <a href="{{ route('category.show', $items->id) }}">Detail</a>
                         <a href="{{ route('category.edit', $items->id) }}">Edit</a>
                         <form action="{{ route('category.destroy', $items->id) }}" method="POST">
                             @csrf

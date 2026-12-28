@@ -45,6 +45,7 @@
                     @endif
                     </td>
                     <td>
+                        <a href="{{ route('product.show', $items->id) }}">Detail</a>
                         <a href="{{ route('product.edit', $items->id) }}">Edit</a>
                         <form action="{{ route('product.destroy', $items->id) }}" method="POST">
                             @csrf
