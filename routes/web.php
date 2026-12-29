@@ -4,11 +4,25 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('category', CategoryController::class);
-Route::resource('product', ProductController::class);
-Route::resource('supplier', SupplierController::class);
+Route::middleware('guest')->group(function() {
+    Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register'])->name('register.process');
+
+    Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.process');
+});
+
+Route::middleware('auth')->group(function() {
+    Route::resource('category', CategoryController::class);
+    Route::resource('product', ProductController::class);
+    Route::resource('supplier', SupplierController::class);
+
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+});
