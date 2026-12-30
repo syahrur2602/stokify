@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\StockTransactionController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 
@@ -23,6 +24,7 @@ Route::middleware('auth')->group(function() {
     Route::resource('category', CategoryController::class);
     Route::resource('product', ProductController::class);
     Route::resource('supplier', SupplierController::class);
+    Route::resource('stockTransaction', StockTransactionController::class)->only(['index', 'create', 'store', 'show']);
 
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });

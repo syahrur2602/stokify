@@ -52,8 +52,7 @@ class ProductController extends Controller
 
             if($validate['stock'] > 0) {
                 $product->stockTransactions()->create([
-                    // belum buat logic regist + login (UserController) jadi sementara ?? 1 dlu
-                    'user_id' => auth()->id() ?? 1,
+                    'user_id' => auth()->id(),
                     'type' => 'in',
                     'reason' => 'initial',
                     'quantity' => $validate['stock'],
