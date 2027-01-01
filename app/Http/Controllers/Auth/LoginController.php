@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 
 class LoginController extends Controller
@@ -21,7 +22,16 @@ class LoginController extends Controller
             'password' => 'required|min:8'
         ]);
 
-        if(Auth::attempt($credentials)) {
+        $user = User::where('email', $credentials['email'])->first();
+
+        if ($user && !$user->is_active && Hash::check($credentials['password'], $user->password)) {
+            return back()
+                ->withErrors(['email' => 'Akunmu dinonaktifkan. Hubungi admin.'])
+                ->onlyInput('email');
+        }
+
+        // ... artinya bongkar isi arraynya
+        if(Auth::attempt([...$credentials, 'is_active' => true])) {
             $request->session()->regenerate();
 
             // sementara redirect ke product index dulu karena dashboard utama belum dibuat
