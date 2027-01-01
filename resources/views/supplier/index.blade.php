@@ -8,7 +8,9 @@
 <body>
 
     <h2>Daftar Supplier</h2>
-    <a href="{{ route('supplier.create') }}">Tambah Supplier</a>
+    @can('create', \App\Models\Supplier::class)
+        <a href="{{ route('supplier.create') }}">Tambah Supplier</a>
+    @endcan
 
     @if (session('error'))
         <p>{{ session('error') }}</p>
@@ -39,14 +41,22 @@
                     <td>{{ $items->email }}</td>
                     <td>{{ $items->address }}</td>
                     <td>
-                        <a href="{{ route('supplier.show', $items->id) }}">Detail</a>
-                        <a href="{{ route('supplier.edit', $items->id) }}">Edit</a>
-                        <form action="{{ route('supplier.destroy', $items->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
+                        @can('view', $items)
+                            <a href="{{ route('supplier.show', $items->id) }}">Detail</a>
+                        @endcan
+                        
+                        @can('update', $items)
+                            <a href="{{ route('supplier.edit', $items->id) }}">Edit</a>
+                        @endcan
+                        
+                        @can('delete', $items)
+                            <form action="{{ route('supplier.destroy', $items->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
 
-                            <button type="submit">Hapus</button>
-                        </form>
+                                <button type="submit">Hapus</button>
+                            </form>
+                        @endcan
                     </td>
                 </tr>
             @endforeach

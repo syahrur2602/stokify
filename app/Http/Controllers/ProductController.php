@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Category;
 use App\Models\Product;
-use PHPUnit\Framework\Attributes\BackupGlobals;
+use Illuminate\Support\Facades\Gate;
 
 class ProductController extends Controller
 {
@@ -15,6 +15,8 @@ class ProductController extends Controller
      */
     public function index()
     {
+        Gate::authorize('viewAny', Product::class);
+
         $products = Product::with('category')->get();
 
         return view('product.index', compact('products'));
@@ -25,6 +27,8 @@ class ProductController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Product::class);
+
         $categories = Category::all();
 
         return view('product.create', compact('categories'));
@@ -35,6 +39,8 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', Product::class);
+
         $validate = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'sku' => 'required|string|max:50|unique:products,sku',
@@ -73,6 +79,8 @@ class ProductController extends Controller
     {
         $product = Product::with('category')->findOrFail($id);
 
+        Gate::authorize('view', $product);
+
         return view('product.show', compact('product'));
     }
 
@@ -82,6 +90,9 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = Product::findOrFail($id);
+        
+        Gate::authorize('update', $product);
+
         $categories = Category::all();
 
         return view('product.edit', compact('product', 'categories'));
@@ -93,6 +104,8 @@ class ProductController extends Controller
     public function update(Request $request, string $id)
     {
         $product = Product::findOrFail($id);
+
+        Gate::authorize('update', $product);
 
         $validate = $request->validate([
             'category_id' => 'required|exists:categories,id',
@@ -117,12 +130,14 @@ class ProductController extends Controller
     {
         $product = Product::findOrFail($id);
 
+        Gate::authorize('delete', $product);
+
         if($product->stockTransactions()->exists()) {
             return back()->with('error', 'Produk tidak bisa dihapus karena masih punya transaksi');
         }
 
         $product->delete();
 
-        return redirect()->route('product.index')->with('success', 'Produl berhasil dihapus');
+        return redirect()->route('product.index')->with('success', 'Produk berhasil dihapus');
     }
 }

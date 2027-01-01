@@ -7,7 +7,9 @@
 </head>
 <body>
     <h2>Daftar Produk</h2>
-    <a href="{{ route('product.create') }}">Tambah Produk</a>
+    @can('create', \App\Models\Product::class)
+        <a href="{{ route('product.create') }}">Tambah Produk</a>
+    @endcan
 
     @if (session('error'))
         <p>{{ session('error') }}</p>
@@ -45,14 +47,23 @@
                     @endif
                     </td>
                     <td>
-                        <a href="{{ route('product.show', $items->id) }}">Detail</a>
-                        <a href="{{ route('product.edit', $items->id) }}">Edit</a>
-                        <form action="{{ route('product.destroy', $items->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
+                        @can('view', $items)
+                            <a href="{{ route('product.show', $items->id) }}">Detail</a>
+                        @endcan
 
-                            <button type="submit">Hapus</button>
-                        </form>
+                        @can('update', $items)
+                            <a href="{{ route('product.edit', $items->id) }}">Edit</a>
+                        @endcan
+
+                        @can('delete', $items)
+                            <form action="{{ route('product.destroy', $items->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit">Hapus</button>
+                            </form>
+                        @endcan
+
                     </td>
                 </tr>
             @endforeach

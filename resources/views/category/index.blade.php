@@ -7,7 +7,9 @@
 </head>
 <body>
     <h2>Daftar Kategori</h2>
-    <a href="{{ route('category.create') }}">Tambah Kategori</a>
+    @can('create', \App\Models\Category::class)
+        <a href="{{ route('category.create') }}">Tambah Kategori</a>
+    @endcan
 
     @if (session('error'))
     <p>{{ session('error') }}</p>
@@ -34,14 +36,23 @@
                     <td>{{ $items->name }}</td>
                     <td>{{ $items->description }}</td>
                     <td>
-                        <a href="{{ route('category.show', $items->id) }}">Detail</a>
-                        <a href="{{ route('category.edit', $items->id) }}">Edit</a>
-                        <form action="{{ route('category.destroy', $items->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
+                        @can('view', $items)
+                            <a href="{{ route('category.show', $items->id) }}">Detail</a>
+                        @endcan
+                        
+                        @can('update', $items)
+                            <a href="{{ route('category.edit', $items->id) }}">Edit</a>
+                        @endcan
+                        
+                        @can('delete', $items)
+                            <form action="{{ route('category.destroy', $items->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
 
-                            <button type="submit">Hapus</button>
-                        </form>
+                                <button type="submit">Hapus</button>
+                            </form>
+                        @endcan
+                        
                     </td>
                 </tr>
             @endforeach

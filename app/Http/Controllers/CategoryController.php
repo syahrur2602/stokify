@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Gate;
 
 class CategoryController extends Controller
 {
@@ -12,6 +13,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
+        Gate::authorize('viewAny', Category::class);
+
         $categories = Category::all();
 
         return view('category.index', compact('categories'));
@@ -22,6 +25,8 @@ class CategoryController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Category::class);
+
         return view('category.create');
     }
 
@@ -30,6 +35,8 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', Category::class);
+
         $validate = $request->validate([
             'name' => 'required|string|max:100',
             'description' => 'nullable|string|max:255'
@@ -47,6 +54,8 @@ class CategoryController extends Controller
     {
         $category = Category::findOrFail($id);
 
+        Gate::authorize('view', $category);
+
         return view('category.show', compact('category'));
     }
 
@@ -57,6 +66,8 @@ class CategoryController extends Controller
     {
         $category = Category::findOrFail($id);
 
+        Gate::authorize('update', $category);
+
         return view('category.edit', compact('category'));
     }
 
@@ -66,6 +77,8 @@ class CategoryController extends Controller
     public function update(Request $request, string $id)
     {
         $category = Category::findOrFail($id);
+
+        Gate::authorize('update', $category);
 
         $validate = $request->validate([
             'name' => 'required|string|max:100',
@@ -83,6 +96,8 @@ class CategoryController extends Controller
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);
+
+        Gate::authorize('delete', $category);
 
         if ($category->products()->exists()) {
             return back()->with('error', 'Kategori tidak bisa dihapus karena masih punya produk.');

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Supplier;
+use Illuminate\Support\Facades\Gate;
 
 class SupplierController extends Controller
 {
@@ -12,6 +13,8 @@ class SupplierController extends Controller
      */
     public function index()
     {
+        Gate::authorize('viewAny', Supplier::class);
+
         $suppliers = Supplier::all();
 
         return view('supplier.index', compact('suppliers'));
@@ -22,6 +25,8 @@ class SupplierController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Supplier::class);
+
         return view('supplier.create');
     }
 
@@ -30,6 +35,8 @@ class SupplierController extends Controller
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', Supplier::class);
+
         $validate = $request->validate([
             'name' => 'required|string|max:150',
             'phone' => 'nullable|string|max:20',
@@ -51,6 +58,8 @@ class SupplierController extends Controller
     {
         $supplier = Supplier::findOrFail($id);
 
+        Gate::authorize('view', $supplier);
+
         return view('supplier.show', compact('supplier'));
     }
 
@@ -61,6 +70,8 @@ class SupplierController extends Controller
     {
         $supplier = Supplier::findOrFail($id);
 
+        Gate::authorize('update', $supplier);
+
         return view('supplier.edit', compact('supplier'));
     }
 
@@ -70,6 +81,8 @@ class SupplierController extends Controller
     public function update(Request $request, string $id)
     {
         $supplier = Supplier::findOrFail($id);
+
+        Gate::authorize('update', $supplier);
 
         $validate = $request->validate([
             'name' => 'required|string|max:150',
@@ -89,6 +102,8 @@ class SupplierController extends Controller
     public function destroy(string $id)
     {
         $supplier = Supplier::findOrFail($id);
+
+        Gate::authorize('delete', $supplier);
 
         if($supplier->stockTransactions()->exists()) {
             return back()->with('error', 'Supplier tidak bisa dihapus karena masih memiliki stock transaksi');
