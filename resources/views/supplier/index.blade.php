@@ -35,7 +35,7 @@
         <tbody>
             @foreach ($suppliers as $items)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $suppliers->firstItem() + $loop->index }}</td>
                     <td>{{ $items->name }}</td>
                     <td>{{ $items->phone }}</td>
                     <td>{{ $items->email }}</td>
@@ -62,6 +62,8 @@
             @endforeach
         </tbody>
     </table>
+
+    {{ $suppliers->links('pagination::simple-tailwind') }}
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf

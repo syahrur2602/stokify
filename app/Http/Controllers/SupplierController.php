@@ -15,7 +15,7 @@ class SupplierController extends Controller
     {
         Gate::authorize('viewAny', Supplier::class);
 
-        $suppliers = Supplier::all();
+        $suppliers = Supplier::paginate(10);
 
         return view('supplier.index', compact('suppliers'));
     }

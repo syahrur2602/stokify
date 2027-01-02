@@ -17,7 +17,7 @@ class ProductController extends Controller
     {
         Gate::authorize('viewAny', Product::class);
 
-        $products = Product::with('category')->get();
+        $products = Product::with('category')->paginate(10);
 
         return view('product.index', compact('products'));
     }

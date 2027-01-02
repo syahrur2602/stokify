@@ -33,7 +33,7 @@
         <tbody>
             @foreach ($users as $item)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $users->firstItem() + $loop->index }}</td>
                     <td>{{ $item->name }}</td>
                     <td>{{ $item->email }}</td>
                     <td>{{ $item->role }}</td>
@@ -52,6 +52,8 @@
             @endforeach
         </tbody>
     </table>
+
+    {{ $users->links('pagination::simple-tailwind') }}
     
     <form action="{{ route('logout') }}" method="POST">
         @csrf

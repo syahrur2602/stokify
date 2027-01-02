@@ -32,7 +32,7 @@
         <tbody>
             @foreach ($stockTransactions as $item)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $stockTransactions->firstItem() + $loop->index }}</td>
                     <td>{{ $item->transaction_date->format('d-m-Y H:i') }}</td>
                     <td>{{ $item->product->name }}</td>
                     <td>{{ $item->type === 'in' ? 'Masuk' : 'Keluar' }}</td>
@@ -47,6 +47,8 @@
             @endforeach
         </tbody>
     </table>
+
+    {{ $stockTransactions->links('pagination::simple-tailwind') }}
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf

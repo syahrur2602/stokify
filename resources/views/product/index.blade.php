@@ -35,7 +35,7 @@
         <tbody>
             @foreach ($products as $items)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $products->firstItem() + $loop->index }}</td>
                     <td>{{ $items->sku }}</td>
                     <td>{{ $items->name }}</td>
                     <td>{{ $items->category->name }}</td>
@@ -69,6 +69,8 @@
             @endforeach
         </tbody>
     </table>
+
+    {{ $products->links('pagination::simple-tailwind') }}
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf

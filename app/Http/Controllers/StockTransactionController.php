@@ -16,7 +16,7 @@ class StockTransactionController extends Controller
      */
     public function index()
     {
-        $stockTransactions = StockTransaction::with(['product', 'supplier', 'user'])->latest()->get();
+        $stockTransactions = StockTransaction::with(['product', 'supplier', 'user'])->latest()->paginate(10);
 
         return view('stockTransaction.index', compact('stockTransactions'));
     }

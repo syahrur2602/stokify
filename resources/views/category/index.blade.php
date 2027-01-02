@@ -32,7 +32,7 @@
         <tbody>
             @foreach ($categories as $items)
                 <tr>
-                    <td>{{ $items->id }}</td>
+                    <td>{{ $categories->firstItem() + $loop->index }}</td>
                     <td>{{ $items->name }}</td>
                     <td>{{ $items->description }}</td>
                     <td>
@@ -58,6 +58,8 @@
             @endforeach
         </tbody>
     </table>
+
+    {{ $categories->links('pagination::simple-tailwind') }}
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf
